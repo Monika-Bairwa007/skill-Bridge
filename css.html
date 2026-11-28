@@ -1,0 +1,274 @@
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #222;
+}
+
+/* Navigation */
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 28px;
+}
+
+.logo span {
+    color: #a5b4fc;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover {
+    color: #a5b4fc;
+}
+
+/* Home Section */
+.hero {
+    background: white;
+    padding: 60px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.hero h1 {
+    color: #172554;
+    font-size: 40px;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #64748b;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.hero-box {
+    background: #eef2ff;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.hero-box h2 {
+    color: #4f46e5;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+.reset {
+    background: #64748b;
+}
+
+/* Main Container */
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+}
+
+/* Skill Cards */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill-box {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.skill-box label {
+    margin-top: 0;
+}
+
+/* Dashboard */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat p {
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.stat h3 {
+    color: #172554;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* Progress Bar */
+.progress-bar {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #059669;
+    transition: width 0.3s;
+}
+
+#progressText {
+    color: #64748b;
+}
+
+/* Roadmap */
+.roadmap-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.roadmap-item input {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+}
+
+.roadmap-item.completed {
+    background: #ecfdf5;
+}
+
+.roadmap-item.completed .task-title {
+    text-decoration: line-through;
+}
+
+.task-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.task-description {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-top: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+    .skills-grid,
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav {
+        margin-top: 15px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+}
+</style>
