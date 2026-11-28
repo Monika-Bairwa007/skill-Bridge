@@ -1,0 +1,299 @@
+<script>
+  
+const careerSkills = {
+    "Software Engineer": [
+        "Programming Fundamentals",
+        "Python or C++",
+        "Data Structures",
+        "Problem Solving",
+        "Git and GitHub",
+        "SQL Basics"
+    ],
+
+    "Frontend Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Responsive Design",
+        "Git and GitHub",
+        "Web Accessibility"
+    ],
+
+    "Cybersecurity Analyst": [
+        "Networking Basics",
+        "Linux Basics",
+        "Python Basics",
+        "Security Fundamentals",
+        "Threat Awareness",
+        "Log Analysis"
+    ],
+
+    "Full Stack Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Backend Basics",
+        "Databases",
+        "Git and GitHub"
+    ]
+};
+
+const levels = [
+    "Not Started",
+    "Beginner",
+    "Intermediate",
+    "Advanced"
+];
+
+const points = {
+    "Not Started": 0,
+    "Beginner": 1,
+    "Intermediate": 2,
+    "Advanced": 3
+};
+
+const storageKey = "skillbridgeData";
+
+const careerSelect = document.getElementById("career");
+const skillsContainer = document.getElementById("skills");
+const roadmapList = document.getElementById("roadmapList");
+
+let savedData = loadData();
+let completedTasks = savedData.completedTasks || [];
+
+// Load saved information
+function loadData() {
+    try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch (error) {
+        return {};
+    }
+}
+
+// Display career skills
+function renderSkills() {
+    const career = careerSelect.value;
+    const savedLevels = savedData.skillLevels || {};
+
+    skillsContainer.innerHTML = "";
+
+    careerSkills[career].forEach((skill, index) => {
+        const box = document.createElement("div");
+        box.className = "skill-box";
+
+        const label = document.createElement("label");
+        label.htmlFor = "skill" + index;
+        label.textContent = skill;
+
+        const select = document.createElement("select");
+        select.id = "skill" + index;
+        select.dataset.skill = skill;
+
+        levels.forEach(level => {
+            const option = document.createElement("option");
+            option.value = level;
+            option.textContent = level;
+            select.appendChild(option);
+        });
+
+        select.value =
+            savedLevels[career]?.[skill] || "Not Started";
+
+        box.appendChild(label);
+        box.appendChild(select);
+
+        skillsContainer.appendChild(box);
+    });
+}
+
+// Collect skill ratings
+function getCurrentSkills() {
+    const result = {};
+
+    document.querySelectorAll("select[data-skill]").forEach(select => {
+        result[select.dataset.skill] = select.value;
+    });
+
+    return result;
+}
+
+// Save data in browser
+function saveData() {
+    savedData.career = careerSelect.value;
+    savedData.completedTasks = completedTasks;
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(savedData)
+    );
+}
+
+// Analyze skill levels
+function analyzeSkills() {
+    const career = careerSelect.value;
+    const currentSkills = getCurrentSkills();
+
+    savedData.skillLevels = savedData.skillLevels || {};
+    savedData.skillLevels[career] = currentSkills;
+
+    let totalPoints = 0;
+    let maximumPoints = 0;
+    const gaps = [];
+
+    Object.entries(currentSkills).forEach(([skill, level]) => {
+        totalPoints += points[level];
+        maximumPoints += 3;
+
+        if (points[level] < 2) {
+            gaps.push(skill);
+        }
+    });
+
+    const score = maximumPoints
+        ? Math.round((totalPoints / maximumPoints) * 100)
+        : 0;
+
+    document.getElementById("careerResult").textContent = career;
+    document.getElementById("readinessScore").textContent =
+        score + "%";
+
+    document.getElementById("skillGaps").textContent =
+        gaps.length;
+
+    generateRoadmap(gaps);
+    saveData();
+    updateProgress();
+}
+
+// Create learning roadmap
+function generateRoadmap(gaps) {
+    roadmapList.innerHTML = "";
+
+    if (gaps.length === 0) {
+        roadmapList.innerHTML =
+            "<p>All assessed skills are at least Intermediate. Keep practising!</p>";
+        return;
+    }
+
+    gaps.forEach((skill, index) => {
+        const taskId = careerSelect.value + "::" + skill;
+        const isCompleted = completedTasks.includes(taskId);
+
+        const item = document.createElement("div");
+        item.className = "roadmap-item";
+
+        if (isCompleted) {
+            item.classList.add("completed");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isCompleted;
+
+        checkbox.addEventListener("change", function () {
+            if (checkbox.checked) {
+                if (!completedTasks.includes(taskId)) {
+                    completedTasks.push(taskId);
+                }
+            } else {
+                completedTasks = completedTasks.filter(
+                    task => task !== taskId
+                );
+            }
+
+            item.classList.toggle(
+                "completed",
+                checkbox.checked
+            );
+
+            saveData();
+            updateProgress();
+        });
+
+        const content = document.createElement("div");
+
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent =
+            "Step " + (index + 1) + ": Learn " + skill;
+
+        const description = document.createElement("p");
+        description.className = "task-description";
+        description.textContent =
+            "Learn the basics, practise exercises, and create a small project.";
+
+        content.appendChild(title);
+        content.appendChild(description);
+
+        item.appendChild(checkbox);
+        item.appendChild(content);
+
+        roadmapList.appendChild(item);
+    });
+}
+
+// Update progress bar
+function updateProgress() {
+    const checkboxes = roadmapList.querySelectorAll(
+        'input[type="checkbox"]'
+    );
+
+    const total = checkboxes.length;
+
+    const completed = Array.from(checkboxes).filter(
+        checkbox => checkbox.checked
+    ).length;
+
+    const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        total
+            ? completed + " of " + total +
+              " tasks completed (" + percentage + "%)."
+            : "Analyze your skills to create a roadmap.";
+}
+
+// Change career
+careerSelect.addEventListener("change", function () {
+    renderSkills();
+    analyzeSkills();
+});
+
+// Analyze button
+document.getElementById("analyzeButton")
+    .addEventListener("click", analyzeSkills);
+
+// Reset assessment
+document.getElementById("resetButton")
+    .addEventListener("click", function () {
+
+        if (!confirm("Reset your assessment?")) {
+            return;
+        }
+
+        savedData.skillLevels = savedData.skillLevels || {};
+        savedData.skillLevels[careerSelect.value] = {};
+
+        completedTasks = completedTasks.filter(
+            task => !task.startsWith(careerSelect.value + "::")
+        );
+
+        renderSkills();
+        analyzeSkills();
+    });
+
+// Restore saved career
+if (savedData.career && careerSkills[savedData.career]) {
+    careerSelect.value = savedData.career;
+}
+
+// Start website
+renderSkills();
+analyzeSkills();
+
+</script>
